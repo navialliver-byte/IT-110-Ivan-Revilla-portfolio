@@ -340,4 +340,94 @@
     });
   }
 
+  /* 7. Contact form validation (opens the visitor's email app) ---------- */
+  const form = $("#contact-form");
+  const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  const rules = {
+    name: (value) => (value.length >= 2 ? "" : "Please enter your name (at least 2 characters)."),
+    email: (value) => (EMAIL_PATTERN.test(value) ? "" : "Please enter a valid email address, like name@example.com."),
+    subject: (value) => (value.length >= 3 ? "" : "Please enter a subject (at least 3 characters)."),
+    message: (value) => (value.length >= 10 ? "" : "Please write a message of at least 10 characters.")
+  };
+
+  function validateField(input) {
+    const message = rules[input.name](input.value.trim());
+    const field = input.closest(".field");
+    const errorElement = $("#" + input.id + "-error");
+    field.classList.toggle("has-error", Boolean(message));
+    input.setAttribute("aria-invalid", String(Boolean(message)));
+    errorElement.textContent = message;
+    return !message;
+  }
+
+  if (form) {
+    const inputs = $$("input, textarea", form);
+    const status = $("#form-status");
+
+    // Re-check a field as soon as the visitor fixes it.
+    inputs.forEach((input) => {
+      input.addEventListener("input", () => {
+        if (input.closest(".field").classList.contains("has-error")) validateField(input);
+      });
+      input.addEventListener("blur", () => {
+        if (input.value.trim()) validateField(input);
+      });
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const results = inputs.map(validateField);
+      const firstInvalid = inputs[results.indexOf(false)];
+
+      if (firstInvalid) {
+        status.textContent = "Please fix the highlighted fields.";
+        firstInvalid.focus();
+        return;
+      }
+
+      const data = new FormData(form);
+      const subject = data.get("subject").trim();
+      const body =
+        data.get("message").trim() +
+        "\n\n---\nFrom: " + data.get("name").trim() +
+        "\nReply to: " + data.get("email").trim();
+
+      const mailto =
+        "mailto:Navialliver@gmail.com" +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+
+      window.location.href = mailto;
+
+      // Honest status: the site cannot know whether the email was sent.
+      status.textContent =
+        "Your email app should now open with your message filled in. Press Send there to deliver it. " +
+        "If nothing opened, email Navialliver@gmail.com directly.";
+    });
+  }
+
+  /* 8. Copy email address ------------------------------------------------ */
+  const copyButton = $("#copy-email");
+  const copyStatus = $("#copy-status");
+
+  if (copyButton && navigator.clipboard) {
+    copyButton.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(copyButton.dataset.email);
+        copyButton.classList.add("is-copied");
+        copyStatus.textContent = "Email address copied.";
+        setTimeout(() => {
+          copyButton.classList.remove("is-copied");
+          copyStatus.textContent = "";
+        }, 2000);
+      } catch (error) {
+        copyStatus.textContent = "Could not copy. Please select the address and copy it manually.";
+      }
+    });
+  } else if (copyButton) {
+    // Older browsers without the Clipboard API: hide the button.
+    copyButton.hidden = true;
+  }
+
 })();
