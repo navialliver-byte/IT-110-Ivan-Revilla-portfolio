@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Illustration of an inventory dashboard with a table and a bar chart">
+  <rect width="640" height="400" fill="#141416"/>
+  <rect x="24" y="24" width="140" height="352" rx="12" fill="#1b1b1e" stroke="#2e2e33"/>
+  <g fill="#3a3a40"><rect x="44" y="52" width="80" height="10" rx="5"/><rect x="44" y="92" width="96" height="8" rx="4"/><rect x="44" y="120" width="72" height="8" rx="4"/><rect x="44" y="148" width="88" height="8" rx="4"/><rect x="44" y="176" width="64" height="8" rx="4"/></g>
+  <rect x="40" y="86" width="108" height="20" rx="6" fill="none" stroke="#e8e8ea"/>
+  <rect x="180" y="24" width="436" height="150" rx="12" fill="#1b1b1e" stroke="#2e2e33"/>
+  <g fill="#4a4a52"><rect x="210" y="104" width="28" height="50" rx="4"/><rect x="258" y="84" width="28" height="70" rx="4"/><rect x="306" y="114" width="28" height="40" rx="4"/><rect x="354" y="70" width="28" height="84" rx="4"/><rect x="402" y="94" width="28" height="60" rx="4"/><rect x="450" y="60" width="28" height="94" rx="4"/></g>
+  <rect x="498" y="48" width="28" height="106" rx="4" fill="#e8e8ea"/>
+  <rect x="210" y="40" width="120" height="10" rx="5" fill="#3a3a40"/>
+  <rect x="180" y="190" width="436" height="186" rx="12" fill="#1b1b1e" stroke="#2e2e33"/>
+  <g fill="#3a3a40">
+    <rect x="200" y="212" width="90" height="8" rx="4"/><rect x="340" y="212" width="60" height="8" rx="4"/><rect x="450" y="212" width="70" height="8" rx="4"/>
+  </g>
+  <g stroke="#2e2e33"><line x1="196" y1="234" x2="600" y2="234"/><line x1="196" y1="270" x2="600" y2="270"/><line x1="196" y1="306" x2="600" y2="306"/><line x1="196" y1="342" x2="600" y2="342"/></g>
+  <g fill="#55555d">
+    <rect x="200" y="248" width="110" height="8" rx="4"/><rect x="340" y="248" width="40" height="8" rx="4"/><rect x="200" y="284" width="90" height="8" rx="4"/><rect x="340" y="284" width="50" height="8" rx="4"/><rect x="200" y="320" width="120" height="8" rx="4"/><rect x="340" y="320" width="30" height="8" rx="4"/>
+  </g>
+  <g fill="none" stroke="#e8e8ea"><rect x="450" y="244" width="64" height="16" rx="8"/><rect x="450" y="280" width="64" height="16" rx="8"/><rect x="450" y="316" width="64" height="16" rx="8"/></g>
+</svg>

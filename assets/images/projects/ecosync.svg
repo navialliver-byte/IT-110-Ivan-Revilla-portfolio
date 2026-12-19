@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Illustration of a community map with collection points and a schedule list">
+  <rect width="640" height="400" fill="#141416"/>
+  <rect x="24" y="24" width="372" height="352" rx="12" fill="#1b1b1e" stroke="#2e2e33"/>
+  <g stroke="#2e2e33" stroke-width="10" stroke-linecap="round" fill="none">
+    <path d="M40 120 H380"/><path d="M40 260 C140 240 220 300 380 270"/><path d="M150 40 V360"/><path d="M290 40 C270 140 310 240 280 360"/>
+  </g>
+  <g fill="#e8e8ea"><circle cx="150" cy="120" r="9"/><circle cx="286" cy="200" r="9"/><circle cx="220" cy="275" r="9"/></g>
+  <g fill="none" stroke="#e8e8ea" stroke-width="2"><circle cx="150" cy="120" r="20"/><circle cx="286" cy="200" r="20"/><circle cx="220" cy="275" r="20"/></g>
+  <circle cx="90" cy="320" r="7" fill="#6b6b73"/><circle cx="340" cy="80" r="7" fill="#6b6b73"/>
+  <rect x="412" y="24" width="204" height="352" rx="12" fill="#1b1b1e" stroke="#2e2e33"/>
+  <rect x="432" y="46" width="100" height="10" rx="5" fill="#3a3a40"/>
+  <g fill="none" stroke="#2e2e33"><rect x="428" y="76" width="172" height="58" rx="8"/><rect x="428" y="146" width="172" height="58" rx="8"/><rect x="428" y="216" width="172" height="58" rx="8"/><rect x="428" y="286" width="172" height="58" rx="8"/></g>
+  <g fill="#e8e8ea"><rect x="440" y="90" width="30" height="30" rx="6"/></g>
+  <g fill="#3a3a40"><rect x="440" y="160" width="30" height="30" rx="6"/><rect x="440" y="230" width="30" height="30" rx="6"/><rect x="440" y="300" width="30" height="30" rx="6"/></g>
+  <g fill="#55555d"><rect x="482" y="94" width="100" height="8" rx="4"/><rect x="482" y="108" width="64" height="7" rx="3.5"/><rect x="482" y="164" width="90" height="8" rx="4"/><rect x="482" y="178" width="60" height="7" rx="3.5"/><rect x="482" y="234" width="96" height="8" rx="4"/><rect x="482" y="248" width="56" height="7" rx="3.5"/><rect x="482" y="304" width="80" height="8" rx="4"/><rect x="482" y="318" width="70" height="7" rx="3.5"/></g>
+</svg>

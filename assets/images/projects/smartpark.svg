@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Illustration of a parking lot camera view with detected vehicles">
+  <rect width="640" height="400" fill="#141416"/>
+  <rect x="24" y="24" width="592" height="352" rx="12" fill="#1b1b1e" stroke="#2e2e33"/>
+  <g stroke="#3a3a40" stroke-width="2">
+    <line x1="64" y1="80" x2="64" y2="190"/><line x1="160" y1="80" x2="160" y2="190"/><line x1="256" y1="80" x2="256" y2="190"/><line x1="352" y1="80" x2="352" y2="190"/><line x1="448" y1="80" x2="448" y2="190"/><line x1="544" y1="80" x2="544" y2="190"/>
+    <line x1="64" y1="220" x2="64" y2="330"/><line x1="160" y1="220" x2="160" y2="330"/><line x1="256" y1="220" x2="256" y2="330"/><line x1="352" y1="220" x2="352" y2="330"/><line x1="448" y1="220" x2="448" y2="330"/><line x1="544" y1="220" x2="544" y2="330"/>
+  </g>
+  <g fill="#2c2c31">
+    <rect x="80" y="100" width="64" height="76" rx="10"/><rect x="272" y="100" width="64" height="76" rx="10"/><rect x="464" y="100" width="64" height="76" rx="10"/>
+    <rect x="176" y="236" width="64" height="76" rx="10"/><rect x="368" y="236" width="64" height="76" rx="10"/>
+  </g>
+  <g fill="none" stroke="#e8e8ea" stroke-width="2">
+    <rect x="74" y="94" width="76" height="88" rx="4"/><rect x="266" y="94" width="76" height="88" rx="4"/><rect x="458" y="94" width="76" height="88" rx="4"/>
+    <rect x="170" y="230" width="76" height="88" rx="4"/><rect x="362" y="230" width="76" height="88" rx="4"/>
+  </g>
+  <g fill="none" stroke="#6b6b73" stroke-width="2" stroke-dasharray="6 6">
+    <rect x="172" y="94" width="72" height="88" rx="4"/><rect x="364" y="94" width="72" height="88" rx="4"/>
+    <rect x="76" y="230" width="72" height="88" rx="4"/><rect x="268" y="230" width="72" height="88" rx="4"/><rect x="460" y="230" width="72" height="88" rx="4"/>
+  </g>
+  <rect x="40" y="40" width="120" height="24" rx="6" fill="#e8e8ea"/>
+  <text x="100" y="56" text-anchor="middle" font-family="monospace" font-size="12" fill="#141416">FREE 5 / 10</text>
+  <circle cx="592" cy="52" r="6" fill="#e8e8ea"/>
+</svg>
