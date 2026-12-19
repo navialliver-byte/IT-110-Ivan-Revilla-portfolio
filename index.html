@@ -211,6 +211,13 @@
           <h2 id="projects-title" class="section-title">Selected projects</h2>
           <p class="section-intro">Academic and personal projects. Images are simplified illustrations, not screenshots of the actual systems.</p>
         </header>
+        <div class="filter-bar" role="group" aria-label="Filter projects by category">
+          <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-btn" type="button" data-filter="web" aria-pressed="false">Web</button>
+          <button class="filter-btn" type="button" data-filter="database" aria-pressed="false">Database</button>
+          <button class="filter-btn" type="button" data-filter="vision" aria-pressed="false">Computer Vision</button>
+        </div>
+        <p class="filter-status visually-hidden" id="filter-status" aria-live="polite"></p>
         <div class="bento projects-bento" id="project-grid">
           <article class="card project-card project-featured" data-project="smartpark" data-category="vision web">
             <img class="project-img" src="assets/images/projects/smartpark.svg" alt="Illustration of a parking lot camera view with boxes around detected vehicles" width="640" height="400" loading="lazy">
@@ -221,6 +228,7 @@
               <ul class="tag-list tag-list-sm" aria-label="Technologies used">
                 <li class="tag">Python</li><li class="tag">OpenCV</li><li class="tag">YOLOv8</li><li class="tag">Flask</li><li class="tag">HTML</li><li class="tag">CSS</li><li class="tag">JavaScript</li>
               </ul>
+              <button class="btn btn-ghost project-more" type="button" data-open="smartpark">View details<span class="visually-hidden"> about SmartPark</span></button>
             </div>
           </article>
 
@@ -233,6 +241,7 @@
               <ul class="tag-list tag-list-sm" aria-label="Technologies used">
                 <li class="tag">HTML</li><li class="tag">CSS</li><li class="tag">JavaScript</li><li class="tag">Node.js</li><li class="tag">Express.js</li><li class="tag">PostgreSQL</li><li class="tag">Postman</li>
               </ul>
+              <button class="btn btn-ghost project-more" type="button" data-open="pamahagi">View details<span class="visually-hidden"> about PAMAHAGI</span></button>
             </div>
           </article>
 
@@ -245,6 +254,7 @@
               <ul class="tag-list tag-list-sm" aria-label="Technologies used">
                 <li class="tag">HTML</li><li class="tag">CSS</li><li class="tag">JavaScript</li><li class="tag">Node.js</li><li class="tag">Express.js</li><li class="tag">PostgreSQL</li><li class="tag">REST APIs</li>
               </ul>
+              <button class="btn btn-ghost project-more" type="button" data-open="ecosync">View details<span class="visually-hidden"> about EcoSync</span></button>
             </div>
           </article>
 
@@ -257,6 +267,7 @@
               <ul class="tag-list tag-list-sm" aria-label="Technologies used">
                 <li class="tag">HTML5</li><li class="tag">CSS3</li><li class="tag">JavaScript</li><li class="tag">Git</li><li class="tag">Vercel</li>
               </ul>
+              <button class="btn btn-ghost project-more" type="button" data-open="portfolio">View details<span class="visually-hidden"> about this portfolio website</span></button>
             </div>
           </article>
         </div>
@@ -326,5 +337,27 @@
 
   <a class="back-to-top" id="back-to-top" href="#top" aria-label="Back to top"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></svg></a>
 
+  <dialog class="modal" id="project-modal" aria-labelledby="modal-title">
+    <div class="modal-inner">
+      <button class="icon-btn modal-close" type="button" id="modal-close" aria-label="Close project details"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
+      <p class="mono modal-status" id="modal-status"></p>
+      <h3 class="modal-title" id="modal-title"></h3>
+      <p class="modal-desc" id="modal-desc"></p>
+      <div class="modal-cols">
+        <div>
+          <h4 class="modal-subtitle">Main features</h4>
+          <ul class="modal-list" id="modal-features"></ul>
+        </div>
+        <div>
+          <h4 class="modal-subtitle">My contribution</h4>
+          <ul class="modal-list" id="modal-contribution"></ul>
+        </div>
+      </div>
+      <h4 class="modal-subtitle">Technologies</h4>
+      <ul class="tag-list tag-list-sm" id="modal-tech"></ul>
+      <h4 class="modal-subtitle">Links</h4>
+      <div class="modal-links" id="modal-links"></div>
+    </div>
+  </dialog>
 </body>
 </html>
