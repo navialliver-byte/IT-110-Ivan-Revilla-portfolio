@@ -813,3 +813,188 @@ button {
   font-size: var(--fs-xs);
 }
 
+/* 11. Mobile menu (button is hidden on large screens) --------------------- */
+.menu-toggle {
+  display: none;
+}
+
+.menu-toggle .icon-close,
+.menu-toggle[aria-expanded="true"] .icon-menu {
+  display: none;
+}
+
+.menu-toggle[aria-expanded="true"] .icon-close {
+  display: block;
+}
+
+/* 12. Responsive media queries --------------------------------------------- */
+
+/* Tablets and small laptops */
+@media (max-width: 1024px) {
+  .hero-grid {
+    gap: var(--space-7);
+  }
+
+  .about-bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "bio edu"
+      "int bey"
+      "cert cert";
+  }
+
+  .cert-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .skills-bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .skill-languages,
+  .skill-frameworks,
+  .skill-databases,
+  .skill-tools {
+    grid-column: span 1;
+  }
+
+  .projects-bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-card {
+    grid-column: span 1;
+  }
+}
+
+/* Phones and small tablets */
+@media (max-width: 768px) {
+  :root {
+    --header-h: 60px;
+  }
+
+  .section {
+    padding-block: var(--space-7);
+  }
+
+  .js .menu-toggle {
+    display: inline-grid;
+  }
+
+  /* Without JavaScript the links stay visible in a scrollable row. */
+  .site-nav {
+    overflow-x: auto;
+  }
+
+  .js .site-nav {
+    position: absolute;
+    top: var(--header-h);
+    left: 0;
+    right: 0;
+    padding: var(--space-3) var(--space-5) var(--space-5);
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--menu-shadow);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease), visibility 0s linear var(--dur);
+  }
+
+  .js .site-nav.is-open {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+  }
+
+  .js .nav-list {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .js .nav-link {
+    padding: var(--space-3);
+    font-size: var(--fs-base);
+  }
+
+  .hero {
+    padding-block: var(--space-7);
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .hero-photo {
+    order: -1;
+    max-width: 200px;
+  }
+
+  .photo-caption {
+    display: none;
+  }
+
+  .about-bento {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "bio"
+      "edu"
+      "int"
+      "bey"
+      "cert";
+  }
+
+  .skills-bento,
+  .projects-bento {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card.project-featured {
+    flex-direction: column;
+  }
+
+  .project-featured .project-img {
+    width: 100%;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .project-featured .project-body {
+    padding: var(--space-5);
+  }
+
+  .contact-grid,
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    gap: 0;
+  }
+}
+
+/* Small phones (360px–480px) */
+@media (max-width: 480px) {
+  .container {
+    width: min(100% - 2 * var(--space-4), var(--container));
+  }
+
+  .hero-actions .btn {
+    flex: 1 1 100%;
+  }
+
+  .cert-list {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: var(--space-4);
+  }
+
+  .email-link {
+    font-size: var(--fs-base);
+  }
+}
+
