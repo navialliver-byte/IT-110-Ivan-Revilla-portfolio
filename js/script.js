@@ -106,4 +106,42 @@
     });
   }
 
+  /* 4. Light / dark theme toggle (saved in localStorage) ---------------- */
+  const THEME_KEY = "ivan-portfolio-theme";
+  const themeToggle = $("#theme-toggle");
+  const themeColorMeta = $('meta[name="theme-color"]');
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    const next = theme === "dark" ? "light" : "dark";
+    if (themeToggle) {
+      themeToggle.setAttribute("aria-label", "Switch to " + next + " mode");
+      themeToggle.setAttribute("title", "Switch to " + next + " mode");
+    }
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute("content", theme === "dark" ? "#111113" : "#fafafa");
+    }
+  }
+
+  function saveTheme(theme) {
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+    } catch (error) {
+      // Storage can be blocked (for example in some private windows). The
+      // theme still changes; it just will not be remembered.
+    }
+  }
+
+  // theme-init.js already applied the saved theme; this syncs the button label.
+  applyTheme(document.documentElement.getAttribute("data-theme") || "dark");
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      const next = current === "dark" ? "light" : "dark";
+      applyTheme(next);
+      saveTheme(next);
+    });
+  }
+
 })();
