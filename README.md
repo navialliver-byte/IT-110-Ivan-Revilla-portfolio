@@ -5,7 +5,7 @@ A static, responsive, single-page site built with semantic HTML5, CSS3 (Grid, Fl
 
 | | |
 |---|---|
-| **Live site** | `https://YOUR-PROJECT.vercel.app` ← replace after deploying |
+| **Live site** | https://it-110-ivan-revilla-portfolio.vercel.app |
 | **Repository** | https://github.com/navialliver-byte/ivan-revilla-portfolio |
 | **Author** | Ivan Jeff A. Revilla · BSIT 3-IJY11 |
 | **Instructor** | Kier Patrick A. Empang |
