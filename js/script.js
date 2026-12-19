@@ -176,6 +176,13 @@
   /* 6. Project details modal -------------------------------------------- */
   // Details come only from information Ivan provided. Links are listed only
   // when a public link actually exists.
+  // Screenshot paths: assets/images/projects/<project>/<name>.webp (full size)
+  // and <name>-thumb.webp (small preview used in the details window).
+  function shot(project, name, caption) {
+    const base = "assets/images/projects/" + project + "/" + name;
+    return { src: base + ".webp", thumb: base + "-thumb.webp", caption: caption };
+  }
+
   const PROJECTS = {
     smartpark: {
       title: "SmartPark – Intelligent Parking Detection System",
@@ -194,6 +201,12 @@
         "System testing and debugging"
       ],
       tech: ["Python", "OpenCV", "YOLOv8", "Flask", "HTML", "CSS", "JavaScript"],
+      shots: [
+        shot("smartpark", "dashboard", "Parking dashboard: total, occupied, and vacant slots with the recommended slot"),
+        shot("smartpark", "camera-feed-and-slots", "Live camera feed after calibration, with every slot marked occupied or vacant"),
+        shot("smartpark", "yolov8-detections", "YOLOv8 detection window: vehicles found in the camera frame with confidence scores")
+      ],
+      shotsNote: "Captured from a local run of the final app with the trained YOLOv8 model. A dataset photo (Eric Fischer, Flickr, CC BY 2.0, via Open Images) was played as the video source because the project has no recorded parking clip yet.",
       links: []
     },
     pamahagi: {
@@ -215,6 +228,14 @@
         "System debugging"
       ],
       tech: ["HTML", "CSS", "JavaScript", "Node.js", "Express.js", "PostgreSQL", "Postman"],
+      shots: [
+        shot("pamahagi", "dashboard", "Main dashboard: record totals, stock by category, and low-stock and expiry alerts"),
+        shot("pamahagi", "inventory", "Inventory management: current stock, earliest expiry, and stock status per item"),
+        shot("pamahagi", "donations", "Donation management: search, filters, and donation records"),
+        shot("pamahagi", "distributions", "Distribution management: relief released per location, households, and claim status"),
+        shot("pamahagi", "reports", "Reports: received by category, distributed by location, and top donors, with export")
+      ],
+      shotsNote: "Captured from a local run of the project with fictional demo data.",
       links: []
     },
     ecosync: {
@@ -235,6 +256,15 @@
         "Environmental reporting and community cleanup participation features"
       ],
       tech: ["HTML", "CSS", "JavaScript", "Node.js", "Express.js", "PostgreSQL", "REST APIs"],
+      shots: [
+        shot("ecosync", "resident-dashboard", "Resident dashboard: open reports, segregation compliance, collection schedule, and recent reports"),
+        shot("ecosync", "report-illegal-dumping", "Illegal dumping reporting: title, description, barangay, photo, and map location"),
+        shot("ecosync", "my-reports", "Resident’s dumping reports with status tracking"),
+        shot("ecosync", "segregation-logs", "Waste segregation monitoring: compliance rate, weights, and daily logs"),
+        shot("ecosync", "collection-schedule", "Collection schedule: weekly view and recent collection status for the resident’s barangay"),
+        shot("ecosync", "collection-tracking", "Collection tracking (administrator view, built by a teammate): daily tracking records per route")
+      ],
+      shotsNote: "Captured from a local run of the project with its fictional demo accounts. Map tiles need an internet connection and were not available in the test environment, so map areas appear blank.",
       links: []
     },
     portfolio: {
@@ -253,6 +283,13 @@
         "Technical documentation"
       ],
       tech: ["HTML5", "CSS3", "JavaScript", "Git", "GitHub", "Vercel"],
+      shots: [
+        shot("portfolio", "home", "Home section with introduction and quick links (dark theme)"),
+        shot("portfolio", "projects", "Projects section with category filter and project cards"),
+        shot("portfolio", "skills", "Skills section in a bento grid"),
+        shot("portfolio", "home-light", "Home section in the light theme"),
+        shot("portfolio", "mobile", "Phone layout (390 px wide)")
+      ],
       links: [
         { label: "GitHub repository", url: "https://github.com/navialliver-byte/ivan-revilla-portfolio" }
       ]
@@ -282,6 +319,8 @@
     fillList($("#modal-features"), project.features);
     fillList($("#modal-contribution"), project.contribution);
 
+    renderShots(id, project);
+
     const techList = $("#modal-tech");
     fillList(techList, project.tech);
     $$("li", techList).forEach((li) => li.classList.add("tag"));
@@ -308,6 +347,38 @@
     } else {
       modal.setAttribute("open", "");
     }
+  }
+
+  function renderShots(id, project) {
+    const wrap = $("#modal-shots-wrap");
+    const list = $("#modal-shots");
+    const note = $("#modal-shots-note");
+    if (!wrap || !list) return;
+    const shots = project.shots || [];
+    wrap.hidden = shots.length === 0;
+    note.textContent = project.shotsNote || "";
+    list.replaceChildren(
+      ...shots.map((item, index) => {
+        const li = document.createElement("li");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "shot-thumb";
+        button.setAttribute("aria-label", "Enlarge screenshot: " + item.caption);
+        const img = document.createElement("img");
+        img.src = item.thumb;
+        img.alt = "";
+        img.width = 480;
+        img.height = 300;
+        img.loading = "lazy";
+        img.decoding = "async";
+        const text = document.createElement("span");
+        text.textContent = item.caption;
+        button.append(img, text);
+        button.addEventListener("click", () => openLightbox(id, index, button));
+        li.append(button);
+        return li;
+      })
+    );
   }
 
   function closeProject() {
@@ -339,6 +410,75 @@
       if (lastTrigger) lastTrigger.focus();
     });
   }
+
+  /* 6b. Enlarged screenshot preview (lightbox) ------------------------- */
+  const lightbox = $("#lightbox");
+  const lightboxImg = $("#lightbox-img");
+  let lightboxShots = [];
+  let lightboxIndex = 0;
+  let lightboxTrigger = null;
+
+  function showShot(index) {
+    const count = lightboxShots.length;
+    if (!count) return;
+    lightboxIndex = (index + count) % count;
+    const item = lightboxShots[lightboxIndex];
+    lightboxImg.src = item.src;
+    lightboxImg.alt = "Screenshot: " + item.caption;
+    $("#lightbox-caption").textContent = item.caption;
+    $("#lightbox-count").textContent = count > 1 ? (lightboxIndex + 1) + " / " + count : "";
+    $("#lightbox-prev").hidden = count < 2;
+    $("#lightbox-next").hidden = count < 2;
+  }
+
+  function openLightbox(id, index, trigger) {
+    const project = PROJECTS[id];
+    if (!lightbox || !project || !project.shots || !project.shots.length) return;
+    lightboxShots = project.shots;
+    lightboxTrigger = trigger || null;
+    showShot(index || 0);
+    if (typeof lightbox.showModal === "function") {
+      if (!lightbox.open) lightbox.showModal();
+    } else {
+      lightbox.setAttribute("open", "");
+    }
+    $("#lightbox-close").focus();
+  }
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    if (typeof lightbox.close === "function") {
+      lightbox.close();
+    } else {
+      lightbox.removeAttribute("open");
+    }
+  }
+
+  if (lightbox) {
+    $("#lightbox-close").addEventListener("click", closeLightbox);
+    $("#lightbox-prev").addEventListener("click", () => showShot(lightboxIndex - 1));
+    $("#lightbox-next").addEventListener("click", () => showShot(lightboxIndex + 1));
+
+    // Clicking outside the picture closes the preview.
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox || event.target.classList.contains("lightbox-figure")) closeLightbox();
+    });
+
+    lightbox.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") showShot(lightboxIndex - 1);
+      if (event.key === "ArrowRight") showShot(lightboxIndex + 1);
+    });
+
+    lightbox.addEventListener("close", () => {
+      lightboxImg.src = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+      if (lightboxTrigger) lightboxTrigger.focus();
+    });
+  }
+
+  // The screenshot on each project card opens the preview.
+  $$("[data-lightbox]").forEach((button) => {
+    button.addEventListener("click", () => openLightbox(button.dataset.lightbox, 0, button));
+  });
 
   /* 7. Contact form validation (opens the visitor's email app) ---------- */
   const form = $("#contact-form");

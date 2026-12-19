@@ -115,7 +115,7 @@ A user setting for people who get dizzy from animations. When it is on, my CSS r
 ## Performance and testing
 
 **29. How did you make the site fast?**
-No frameworks, self-hosted fonts in woff2, images resized and in WebP/SVG, `loading="lazy"` on images below the fold, `fetchpriority="high"` on the main photo, and `width`/`height` attributes to prevent layout shift. Lighthouse locally scored 100 in all four categories. *(Quote your live-site scores.)*
+No frameworks, self-hosted fonts in woff2, images resized and in WebP (project screenshots are about 5–70 KB each), `loading="lazy"` on images below the fold, `fetchpriority="high"` on the main photo, and `width`/`height` attributes to prevent layout shift. Lighthouse locally scored 100 in all four categories. *(Quote your live-site scores.)*
 
 **30. How did you test the website?**
 One test case for each requirement in Chapter 6: navigation, menu, theme and persistence, filter, modal, form validation, back-to-top, images, links, keyboard, accessibility (axe-core), console errors, and widths from 360 to 1920 px. Then I tested the live site on my phone and laptop and ran Lighthouse.
@@ -126,7 +126,7 @@ One test case for each requirement in Chapter 6: navigation, menu, theme and per
 Monochrome looks professional and puts attention on content; the bento grid organizes different kinds of information into cards of different sizes so it doesn't look like a plain list or a generic template.
 
 **32. What are the limitations of your website?**
-The form depends on the visitor's email app; project images are illustrations, not real screenshots; some projects don't have public links yet; there's no back end or database. I'd add real screenshots, links, a form service, and a custom domain next.
+The form depends on the visitor's email app; some projects don't have public links yet; there's no back end or database. The project screenshots were taken from local runs with demo data, not from live deployments. I'd add live demo links, a form service, and a custom domain next.
 
 **33. Did you use a template or AI?**
 Answer honestly. Suggested: *"I didn't use a ready-made template. I used AI assistance as a learning and development aid, then I went through every commit, tested it, and I can explain each part of the code."* Then offer to explain any file.

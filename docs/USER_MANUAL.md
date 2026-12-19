@@ -22,10 +22,11 @@ Click the **sun** (in dark mode) or **moon** (in light mode) button at the top r
 ## Viewing projects
 
 1. In **Projects**, click a filter: **All, Web, Database,** or **Computer Vision**.
-2. Click **View details** on a card to open a window with features, Ivan's contribution, technologies, and links.
+2. Click **View details** on a card to open a window with screenshots, features, Ivan's contribution, technologies, and links.
+   Click a project's screenshot (on the card or in the details window) to see it enlarged. Use the arrow buttons or the ← → keys to move between screenshots.
 3. Close the window with **×**, **Esc**, or by clicking the dark area outside it.
 
-Project images are simplified illustrations, not screenshots of the actual systems.
+Project images are screenshots of the actual systems, captured from local runs with demo data.
 
 ## Viewing certificates
 

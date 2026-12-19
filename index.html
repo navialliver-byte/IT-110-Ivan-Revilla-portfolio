@@ -214,7 +214,7 @@
         <header class="section-head">
           <p class="section-label mono">03 / Projects</p>
           <h2 id="projects-title" class="section-title">Selected projects</h2>
-          <p class="section-intro">Academic and personal projects. Images are simplified illustrations, not screenshots of the actual systems.</p>
+          <p class="section-intro">Selected academic and personal projects showcasing my experience in software development, system design, and practical problem-solving.</p>
         </header>
         <div class="filter-bar" role="group" aria-label="Filter projects by category">
           <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All</button>
@@ -225,7 +225,7 @@
         <p class="filter-status visually-hidden" id="filter-status" aria-live="polite"></p>
         <div class="bento projects-bento" id="project-grid">
           <article class="card project-card project-featured" data-project="smartpark" data-category="vision web">
-            <img class="project-img" src="assets/images/projects/smartpark.svg" alt="Illustration of a parking lot camera view with boxes around detected vehicles" width="640" height="400" loading="lazy">
+            <button class="project-shot" type="button" data-lightbox="smartpark" aria-label="Enlarge screenshot: SmartPark dashboard"><img class="project-img" src="assets/images/projects/smartpark/card.webp" srcset="assets/images/projects/smartpark/card-640.webp 640w, assets/images/projects/smartpark/card.webp 960w" sizes="(min-width: 1025px) 600px, (min-width: 769px) 50vw, 100vw" alt="Screenshot of the SmartPark dashboard showing parking slot status and the live camera feed" width="960" height="600" loading="lazy" decoding="async"></button>
             <div class="project-body">
               <p class="project-status mono"><span class="badge">In progress · Final testing</span></p>
               <h3 class="project-title">SmartPark – Intelligent Parking Detection System</h3>
@@ -238,7 +238,7 @@
           </article>
 
           <article class="card project-card" data-project="pamahagi" data-category="web database">
-            <img class="project-img" src="assets/images/projects/pamahagi.svg" alt="Illustration of an inventory dashboard with a bar chart and a table" width="640" height="400" loading="lazy">
+            <button class="project-shot" type="button" data-lightbox="pamahagi" aria-label="Enlarge screenshot: PAMAHAGI dashboard"><img class="project-img" src="assets/images/projects/pamahagi/card.webp" srcset="assets/images/projects/pamahagi/card-640.webp 640w, assets/images/projects/pamahagi/card.webp 960w" sizes="(min-width: 1025px) 360px, (min-width: 769px) 50vw, 100vw" alt="Screenshot of the PAMAHAGI dashboard with donation, distribution and stock summaries, stock by category, and alerts" width="960" height="600" loading="lazy" decoding="async"></button>
             <div class="project-body">
               <p class="project-status mono"><span class="badge">Status to be confirmed</span></p>
               <h3 class="project-title">PAMAHAGI – Disaster Relief Inventory Management System</h3>
@@ -251,7 +251,7 @@
           </article>
 
           <article class="card project-card" data-project="ecosync" data-category="web database">
-            <img class="project-img" src="assets/images/projects/ecosync.svg" alt="Illustration of a community map with collection points beside a schedule list" width="640" height="400" loading="lazy">
+            <button class="project-shot" type="button" data-lightbox="ecosync" aria-label="Enlarge screenshot: EcoSync resident dashboard"><img class="project-img" src="assets/images/projects/ecosync/card.webp" srcset="assets/images/projects/ecosync/card-640.webp 640w, assets/images/projects/ecosync/card.webp 960w" sizes="(min-width: 1025px) 360px, (min-width: 769px) 50vw, 100vw" alt="Screenshot of the EcoSync resident dashboard with report, segregation and cleanup summaries, the garbage collection schedule, and recent reports" width="960" height="600" loading="lazy" decoding="async"></button>
             <div class="project-body">
               <p class="project-status mono"><span class="badge">Resident Module implemented</span></p>
               <h3 class="project-title">EcoSync – Environmental Management System</h3>
@@ -264,7 +264,7 @@
           </article>
 
           <article class="card project-card" data-project="portfolio" data-category="web">
-            <img class="project-img" src="assets/images/projects/portfolio.svg" alt="Illustration of a browser window showing a bento-grid portfolio layout" width="640" height="400" loading="lazy">
+            <button class="project-shot" type="button" data-lightbox="portfolio" aria-label="Enlarge screenshot: portfolio home page"><img class="project-img" src="assets/images/projects/portfolio/card.webp" srcset="assets/images/projects/portfolio/card-640.webp 640w, assets/images/projects/portfolio/card.webp 960w" sizes="(min-width: 1025px) 360px, (min-width: 769px) 50vw, 100vw" alt="Screenshot of this portfolio website’s home section in the dark theme" width="960" height="600" loading="lazy" decoding="async"></button>
             <div class="project-body">
               <p class="project-status mono"><span class="badge">IT110 final project</span></p>
               <h3 class="project-title">Personal Portfolio Website</h3>
@@ -353,6 +353,11 @@
       <p class="mono modal-status" id="modal-status"></p>
       <h3 class="modal-title" id="modal-title"></h3>
       <p class="modal-desc" id="modal-desc"></p>
+      <div class="modal-shots" id="modal-shots-wrap">
+        <h4 class="modal-subtitle">Screenshots</h4>
+        <ul class="shot-grid" id="modal-shots"></ul>
+        <p class="shot-note" id="modal-shots-note"></p>
+      </div>
       <div class="modal-cols">
         <div>
           <h4 class="modal-subtitle">Main features</h4>
@@ -368,6 +373,19 @@
       <h4 class="modal-subtitle">Links</h4>
       <div class="modal-links" id="modal-links"></div>
     </div>
+  </dialog>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-caption">
+    <figure class="lightbox-figure">
+      <img class="lightbox-img" id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+      <figcaption class="lightbox-caption">
+        <span id="lightbox-caption"></span>
+        <span class="mono lightbox-count" id="lightbox-count"></span>
+      </figcaption>
+    </figure>
+    <button class="icon-btn lightbox-btn lightbox-close" type="button" id="lightbox-close" aria-label="Close screenshot preview"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
+    <button class="icon-btn lightbox-btn lightbox-prev" type="button" id="lightbox-prev" aria-label="Previous screenshot"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6" /></svg></button>
+    <button class="icon-btn lightbox-btn lightbox-next" type="button" id="lightbox-next" aria-label="Next screenshot"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6" /></svg></button>
   </dialog>
 </body>
 </html>
