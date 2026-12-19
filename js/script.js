@@ -56,4 +56,54 @@
     });
   }
 
+  /* 2. Active navigation highlighting ----------------------------------- */
+  const navLinks = $$(".nav-link");
+  const sections = navLinks
+    .map((link) => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
+
+  function setActiveLink(id) {
+    navLinks.forEach((link) => {
+      const isActive = link.getAttribute("href") === "#" + id;
+      link.classList.toggle("is-active", isActive);
+      if (isActive) {
+        link.setAttribute("aria-current", "true");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  if ("IntersectionObserver" in window && sections.length) {
+    // A section counts as "current" when it crosses the upper-middle of the screen.
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveLink(entry.target.id);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    sections.forEach((section) => sectionObserver.observe(section));
+  }
+
+  /* 3. Back-to-top button ------------------------------------------------ */
+  const backToTop = $("#back-to-top");
+
+  if (backToTop) {
+    const toggleBackToTop = () => {
+      backToTop.classList.toggle("is-visible", window.scrollY > 600);
+    };
+    window.addEventListener("scroll", toggleBackToTop, { passive: true });
+    toggleBackToTop();
+
+    backToTop.addEventListener("click", (event) => {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion.matches ? "auto" : "smooth" });
+      // Move keyboard focus back to the start of the page.
+      const brand = $(".brand");
+      if (brand) brand.focus({ preventScroll: true });
+    });
+  }
+
 })();
